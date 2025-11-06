@@ -1,0 +1,559 @@
+{
+  "timestamp": "20251106_180015",
+  "session_id": "session_20251106_175951",
+  "log_version": "v2",
+  "metadata": {
+    "source": "fraud_detection_pipeline",
+    "agent_sequence": [
+      "data_analyst_agent",
+      "fraud_detection_agent",
+      "fraud_investigator_agent",
+      "report_generator_agent",
+      "audit_logger_agent"
+    ]
+  },
+  "state_snapshot": {
+    "user_input": "Find transactions above $1000 for last one year and summarize fraud risk  ",
+    "analyst_output": {
+      "validation_summary": "The SQL query retrieves transaction details for amounts greater than $1000 that occurred within the last year. The 'summarize fraud risk' component is an analytical task that would follow data retrieval, not directly part of the SQL query itself. The suggested query is read-only and uses common SQL syntax, assuming standard table and column names.",
+      "sql_safe": true,
+      "sql_suggestion": "SELECT\n    transaction_id,\n    customer_id,\n    amount,\n    transaction_date,\n    category,\n    merchant_name\nFROM\n    transactions\nWHERE\n    amount > 1000\n    AND transaction_date >= CURRENT_DATE - INTERVAL '1 year';\n",
+      "reasoning": "The user's request was broken down into two main parts: retrieving transactions and summarizing fraud risk.\n\n1.  **Transaction Retrieval**: A `SELECT` statement was constructed to fetch transaction data.\n    *   `WHERE amount > 1000`: Filters transactions based on the specified amount.\n    *   `AND transaction_date >= CURRENT_DATE - INTERVAL '1 year'`: Filters transactions to the last year. `CURRENT_DATE` and `INTERVAL '1 year'` are standard SQL constructs for date arithmetic, common in PostgreSQL, Oracle, and MySQL (with slight variations for MySQL's `CURDATE() - INTERVAL 1 YEAR`).\n    *   Assumptions made:\n        *   Table name is `transactions`.\n        *   Column names are `amount` (numeric) and `transaction_date` (date/timestamp).\n        *   Other columns like `transaction_id`, `customer_id`, `category`, and `merchant_name` are included as they would be relevant for potential fraud analysis. Using specific columns instead of `*` is generally recommended for clarity and efficiency.\n\n2.  **Fraud Risk Summary**: This is an analytical step that would utilize the retrieved data. It involves further processing, statistical analysis, or machine learning models, and is not directly translated into a single SQL query but rather a subsequent analysis phase after data extraction.\n\n**Safety Assessment**:\nThe query is considered safe because:\n*   It is a read-only `SELECT` statement.\n*   It contains no destructive commands (`DELETE`, `DROP`, `UPDATE`).\n*   It does not contain any obvious SQL injection vulnerabilities as the input was natural language.\n*   It uses standard SQL syntax for filtering data."
+    },
+    "validation_result": {
+      "is_safe": true,
+      "issues": [],
+      "sanitized_sql": "SELECT\n    transaction_id,\n    customer_id,\n    amount,\n    transaction_date,\n    category,\n    merchant_name\nFROM\n    transactions\nWHERE\n    amount > 1000\n    AND transaction_date >= CURRENT_DATE - INTERVAL '1 year';",
+      "message": "SQL query is safe for read-only execution."
+    },
+    "sql_result": {
+      "success": false,
+      "error": "near \"'1 year'\": syntax error",
+      "rows": [],
+      "columns": [],
+      "row_count": 0
+    },
+    "fraud_result": "{'count': 27, 'items': [{'transaction_id': 13, 'user_id': 33, 'account_id': 172, 'merchant_id': 180, 'date': Timestamp('2025-04-28 00:00:00'), 'amount': 1495.76, 'category': 'Insurance', 'description': 'The evidence there fish everything partner focus piece.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 17, 'user_id': 190, 'account_id': 135, 'merchant_id': 10, 'date': Timestamp('2024-11-08 00:00:00'), 'amount': -9134.75, 'category': 'Salary', 'description': 'Your tell local store together general forward.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 20, 'user_id': 114, 'account_id': 157, 'merchant_id': 73, 'date': Timestamp('2025-02-09 00:00:00'), 'amount': 1176.78, 'category': 'Insurance', 'description': 'Dog reflect cut institution.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 26, 'user_id': 112, 'account_id': 24, 'merchant_id': 57, 'date': Timestamp('2025-04-16 00:00:00'), 'amount': 1327.52, 'category': 'Healthcare', 'description': 'Manage social budget dark outside lawyer deal.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 44, 'user_id': 122, 'account_id': 65, 'merchant_id': 10, 'date': Timestamp('2025-02-10 00:00:00'), 'amount': 1036.41, 'category': 'Investment', 'description': 'Appear seek table hospital great win.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 52, 'user_id': 94, 'account_id': 132, 'merchant_id': 192, 'date': Timestamp('2024-11-26 00:00:00'), 'amount': 1429.42, 'category': 'Food', 'description': 'The worker environment least born century.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 60, 'user_id': 114, 'account_id': 23, 'merchant_id': 175, 'date': Timestamp('2025-05-15 00:00:00'), 'amount': -7674.88, 'category': 'Salary', 'description': 'Number today stage movie section.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 62, 'user_id': 180, 'account_id': 164, 'merchant_id': 45, 'date': Timestamp('2025-03-23 00:00:00'), 'amount': -6561.29, 'category': 'Salary', 'description': 'Where computer owner picture himself money.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 67, 'user_id': 133, 'account_id': 89, 'merchant_id': 33, 'date': Timestamp('2025-06-18 00:00:00'), 'amount': 1171.49, 'category': 'Misc', 'description': 'Else especially leader cost member.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 76, 'user_id': 78, 'account_id': 124, 'merchant_id': 63, 'date': Timestamp('2025-04-04 00:00:00'), 'amount': 1029.06, 'category': 'Education', 'description': 'Present research significant choose.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 79, 'user_id': 89, 'account_id': 103, 'merchant_id': 34, 'date': Timestamp('2025-02-17 00:00:00'), 'amount': -6604.86, 'category': 'Salary', 'description': 'School bank part.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 85, 'user_id': 73, 'account_id': 127, 'merchant_id': 153, 'date': Timestamp('2025-05-13 00:00:00'), 'amount': 3395.35, 'category': 'Investment', 'description': 'Sound guy onto only modern represent respond television.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 95, 'user_id': 5, 'account_id': 95, 'merchant_id': 85, 'date': Timestamp('2024-11-20 00:00:00'), 'amount': 1469.95, 'category': 'Travel', 'description': 'Light down establish until knowledge.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 101, 'user_id': 157, 'account_id': 121, 'merchant_id': 189, 'date': Timestamp('2025-01-14 00:00:00'), 'amount': 1060.13, 'category': 'Groceries', 'description': 'Perform seek brother red.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 130, 'user_id': 121, 'account_id': 194, 'merchant_id': 138, 'date': Timestamp('2025-04-01 00:00:00'), 'amount': 4145.46, 'category': 'Investment', 'description': 'Improve top minute every total line.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 139, 'user_id': 74, 'account_id': 105, 'merchant_id': 47, 'date': Timestamp('2025-02-26 00:00:00'), 'amount': 1149.91, 'category': 'Food', 'description': 'Across run newspaper use.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 182, 'user_id': 166, 'account_id': 85, 'merchant_id': 145, 'date': Timestamp('2025-05-28 00:00:00'), 'amount': 1342.71, 'category': 'Travel', 'description': 'American reason break.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 198, 'user_id': 75, 'account_id': 106, 'merchant_id': 100, 'date': Timestamp('2025-03-08 00:00:00'), 'amount': 1088.64, 'category': 'Travel', 'description': 'Long should record eat exist bring.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 235, 'user_id': 116, 'account_id': 159, 'merchant_id': 14, 'date': Timestamp('2025-06-05 00:00:00'), 'amount': -9662.89, 'category': 'Salary', 'description': 'Stay land man church spring bag do.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 239, 'user_id': 200, 'account_id': 118, 'merchant_id': 145, 'date': Timestamp('2025-01-30 00:00:00'), 'amount': 1150.05, 'category': 'Education', 'description': 'Candidate here full space several.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 242, 'user_id': 109, 'account_id': 27, 'merchant_id': 189, 'date': Timestamp('2025-04-29 00:00:00'), 'amount': 3781.59, 'category': 'Investment', 'description': 'Yes in step he college ball become.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 250, 'user_id': 83, 'account_id': 64, 'merchant_id': 195, 'date': Timestamp('2025-05-13 00:00:00'), 'amount': 2024.23, 'category': 'Investment', 'description': 'Mother reach plan run head another.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 264, 'user_id': 179, 'account_id': 88, 'merchant_id': 31, 'date': Timestamp('2025-05-30 00:00:00'), 'amount': 1042.58, 'category': 'Entertainment', 'description': 'Few much already eat exist others.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 266, 'user_id': 77, 'account_id': 36, 'merchant_id': 98, 'date': Timestamp('2025-03-03 00:00:00'), 'amount': 1130.97, 'category': 'Misc', 'description': 'Customer thus international education mission.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 284, 'user_id': 15, 'account_id': 80, 'merchant_id': 171, 'date': Timestamp('2025-01-29 00:00:00'), 'amount': 3729.23, 'category': 'Investment', 'description': 'Opportunity small Republican indicate many house raise.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 296, 'user_id': 103, 'account_id': 18, 'merchant_id': 120, 'date': Timestamp('2025-06-05 00:00:00'), 'amount': 1161.42, 'category': 'Rent', 'description': 'Explain improve join five.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}, {'transaction_id': 299, 'user_id': 198, 'account_id': 199, 'merchant_id': 51, 'date': Timestamp('2025-01-20 00:00:00'), 'amount': 1141.92, 'category': 'Supplies', 'description': 'List will we.', 'is_flagged': 0, 'reason': 'high_amount', 'severity': 'critical'}], 'summary': {'total_flagged_transactions': 27, 'time_window_days': 365, 'severity_distribution': {'critical': 27}, 'top_reasons': {'high_amount': 27}, 'top_flagged_users': [{'user_id': 114, 'flagged_count': 2}, {'user_id': 5, 'flagged_count': 1}, {'user_id': 15, 'flagged_count': 1}, {'user_id': 198, 'flagged_count': 1}, {'user_id': 190, 'flagged_count': 1}], 'top_categories': [{'category': 'Investment', 'count': 6}, {'category': 'Salary', 'count': 5}, {'category': 'Travel', 'count': 3}, {'category': 'Insurance', 'count': 2}, {'category': 'Food', 'count': 2}], 'human_readable_analysis': \"The fraud detection system flagged 27 suspicious transactions within the last 365 days. Common reasons include: high_amount. Severity breakdown: {'critical': 27}. Top flagged users: [114, 5, 15, 198, 190].\"}}",
+    "fraud_summary": {
+      "total_flagged_transactions": 27,
+      "time_window_days": 365,
+      "severity_distribution": {
+        "critical": 27
+      },
+      "top_reasons": {
+        "high_amount": 27
+      },
+      "top_flagged_users": [
+        {
+          "user_id": 114,
+          "flagged_count": 2
+        },
+        {
+          "user_id": 5,
+          "flagged_count": 1
+        },
+        {
+          "user_id": 15,
+          "flagged_count": 1
+        },
+        {
+          "user_id": 198,
+          "flagged_count": 1
+        },
+        {
+          "user_id": 190,
+          "flagged_count": 1
+        }
+      ],
+      "top_categories": [
+        {
+          "category": "Investment",
+          "count": 6
+        },
+        {
+          "category": "Salary",
+          "count": 5
+        },
+        {
+          "category": "Travel",
+          "count": 3
+        },
+        {
+          "category": "Insurance",
+          "count": 2
+        },
+        {
+          "category": "Food",
+          "count": 2
+        }
+      ],
+      "human_readable_analysis": "The fraud detection system flagged 27 suspicious transactions within the last 365 days. Common reasons include: high_amount. Severity breakdown: {'critical': 27}. Top flagged users: [114, 5, 15, 198, 190]."
+    },
+    "extracted_params": {
+      "min_amount": 1000.0,
+      "days_window": 365,
+      "suspicious_categories": [],
+      "description": "Detect high-value suspicious transactions."
+    },
+    "investigator_output": {
+      "findings": "The system identified 27 critical transactions flagged within the past 365 days. All flagged transactions were due to 'high_amount' and predominantly occurred in 'Investment', 'Salary', and 'Travel' categories. User 114 had the highest number of flagged transactions (2). The consistent critical severity and 'high_amount' reason across all flags suggest a focused pattern of potentially fraudulent activity.",
+      "next_steps": "Immediately initiate a detailed review of all 27 critical, high-amount transactions, prioritizing those linked to User 114. Investigate the beneficiaries, origins, and purposes of these transactions, especially within the 'Investment', 'Salary', and 'Travel' categories. Evaluate if existing high-amount thresholds or fraud rules require immediate adjustment or enhancement for these specific categories and transaction types.",
+      "risk_level": "High"
+    },
+    "report_markdown": "#  Fraud Detection Report\n        \n        **Summary:**  \n        Within the last 365 days, a total of 27 transactions have been flagged as suspicious by the fraud detection system. All 27 of these flagged transactions were categorized as 'critical' severity, indicating a high potential risk.\n        \n        **Insights:**  \n        The primary reason for flagging these transactions was consistently 'high_amount', accounting for all 27 critical alerts. User ID 114 was flagged most frequently with 2 transactions, followed by User IDs 5, 15, 198, and 190, each with one flagged transaction. The 'Investment' category saw the highest number of flagged transactions (6), followed by 'Salary' (5), 'Travel' (3), 'Insurance' (2), and 'Food' (2). The uniform 'critical' severity across all flagged transactions, driven exclusively by high amounts, points to a specific pattern of concern.\n        \n        **Recommendations:**  \n        It is recommended to conduct an immediate, in-depth investigation into all 27 critical transactions, with a particular focus on those involving high amounts. User ID 114 should be prioritized for review due to multiple flags. Additionally, further scrutiny of transactions within the 'Investment' and 'Salary' categories is advised to understand if specific thresholds or patterns are being exploited.",
+    "schema_info": {
+      "db_path": "/Users/dharmendrapr/Desktop/AUTOGEN/Finance-App/db/finance.db",
+      "schema_context": "CREATE TABLE users (\n        user_id INTEGER PRIMARY KEY,\n        name TEXT,\n        email TEXT UNIQUE,\n        created_at TEXT\n    )\n\nCREATE TABLE accounts (\n        account_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        account_type TEXT,\n        currency TEXT,\n        balance REAL,\n        created_at TEXT,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE merchants (\n        merchant_id INTEGER PRIMARY KEY,\n        name TEXT,\n        category TEXT,\n        country TEXT\n    )\n\nCREATE TABLE transactions (\n        transaction_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        account_id INTEGER,\n        merchant_id INTEGER,\n        date TEXT,\n        amount REAL,\n        category TEXT,\n        description TEXT,\n        is_flagged INTEGER DEFAULT 0,\n        FOREIGN KEY(user_id) REFERENCES users(user_id),\n        FOREIGN KEY(account_id) REFERENCES accounts(account_id),\n        FOREIGN KEY(merchant_id) REFERENCES merchants(merchant_id)\n    )\n\nCREATE TABLE portfolios (\n        portfolio_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        name TEXT,\n        created_at TEXT,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE holdings (\n        holding_id INTEGER PRIMARY KEY,\n        portfolio_id INTEGER,\n        asset_symbol TEXT,\n        quantity REAL,\n        avg_price REAL,\n        sector TEXT,\n        FOREIGN KEY(portfolio_id) REFERENCES portfolios(portfolio_id)\n    )\n\nCREATE TABLE market_prices (\n        mp_id INTEGER PRIMARY KEY,\n        asset_symbol TEXT,\n        price_date TEXT,\n        close_price REAL\n    )\n\nCREATE TABLE budgets (\n        budget_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        category TEXT,\n        period_start TEXT,\n        period_end TEXT,\n        amount REAL,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE audit_logs (\n        log_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        action TEXT,\n        query_text TEXT,\n        timestamp TEXT\n    )\n\nCREATE TABLE fraud_labels (\n        fraud_id INTEGER PRIMARY KEY,\n        transaction_id INTEGER,\n        label TEXT,\n        reason TEXT,\n        FOREIGN KEY(transaction_id) REFERENCES transactions(transaction_id)\n    )",
+      "tables": [
+        "users",
+        "accounts",
+        "merchants",
+        "transactions",
+        "portfolios",
+        "holdings",
+        "market_prices",
+        "budgets",
+        "audit_logs",
+        "fraud_labels"
+      ],
+      "tables_info": {
+        "users": [
+          {
+            "cid": 0,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "email",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "created_at",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "accounts": [
+          {
+            "cid": 0,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "account_type",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "currency",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 4,
+            "name": "balance",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 5,
+            "name": "created_at",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "merchants": [
+          {
+            "cid": 0,
+            "name": "merchant_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "category",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "country",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "transactions": [
+          {
+            "cid": 0,
+            "name": "transaction_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "merchant_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 4,
+            "name": "date",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 5,
+            "name": "amount",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 6,
+            "name": "category",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 7,
+            "name": "description",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 8,
+            "name": "is_flagged",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": "0",
+            "pk": false
+          }
+        ],
+        "portfolios": [
+          {
+            "cid": 0,
+            "name": "portfolio_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "created_at",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "holdings": [
+          {
+            "cid": 0,
+            "name": "holding_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "portfolio_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "asset_symbol",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "quantity",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 4,
+            "name": "avg_price",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 5,
+            "name": "sector",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "market_prices": [
+          {
+            "cid": 0,
+            "name": "mp_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "asset_symbol",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "price_date",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "close_price",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "budgets": [
+          {
+            "cid": 0,
+            "name": "budget_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "category",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "period_start",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 4,
+            "name": "period_end",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 5,
+            "name": "amount",
+            "type": "REAL",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "audit_logs": [
+          {
+            "cid": 0,
+            "name": "log_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "user_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "action",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "query_text",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 4,
+            "name": "timestamp",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ],
+        "fraud_labels": [
+          {
+            "cid": 0,
+            "name": "fraud_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": true
+          },
+          {
+            "cid": 1,
+            "name": "transaction_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 2,
+            "name": "label",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          },
+          {
+            "cid": 3,
+            "name": "reason",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": false
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "timestamp": "20251106_162127",
+  "user_input": "Find suspicious transactions over $10,000 in the last month.",
+  "schema_info": {
+    "db_path": "/Users/dharmendrapr/Desktop/AUTOGEN/Finance-App/db/finance.db",
+    "schema_context": "CREATE TABLE users (\n        user_id INTEGER PRIMARY KEY,\n        name TEXT,\n        email TEXT UNIQUE,\n        created_at TEXT\n    )\n\nCREATE TABLE accounts (\n        account_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        account_type TEXT,\n        currency TEXT,\n        balance REAL,\n        created_at TEXT,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE merchants (\n        merchant_id INTEGER PRIMARY KEY,\n        name TEXT,\n        category TEXT,\n        country TEXT\n    )\n\nCREATE TABLE transactions (\n        transaction_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        account_id INTEGER,\n        merchant_id INTEGER,\n        date TEXT,\n        amount REAL,\n        category TEXT,\n        description TEXT,\n        is_flagged INTEGER DEFAULT 0,\n        FOREIGN KEY(user_id) REFERENCES users(user_id),\n        FOREIGN KEY(account_id) REFERENCES accounts(account_id),\n        FOREIGN KEY(merchant_id) REFERENCES merchants(merchant_id)\n    )\n\nCREATE TABLE portfolios (\n        portfolio_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        name TEXT,\n        created_at TEXT,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE holdings (\n        holding_id INTEGER PRIMARY KEY,\n        portfolio_id INTEGER,\n        asset_symbol TEXT,\n        quantity REAL,\n        avg_price REAL,\n        sector TEXT,\n        FOREIGN KEY(portfolio_id) REFERENCES portfolios(portfolio_id)\n    )\n\nCREATE TABLE market_prices (\n        mp_id INTEGER PRIMARY KEY,\n        asset_symbol TEXT,\n        price_date TEXT,\n        close_price REAL\n    )\n\nCREATE TABLE budgets (\n        budget_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        category TEXT,\n        period_start TEXT,\n        period_end TEXT,\n        amount REAL,\n        FOREIGN KEY(user_id) REFERENCES users(user_id)\n    )\n\nCREATE TABLE audit_logs (\n        log_id INTEGER PRIMARY KEY,\n        user_id INTEGER,\n        action TEXT,\n        query_text TEXT,\n        timestamp TEXT\n    )\n\nCREATE TABLE fraud_labels (\n        fraud_id INTEGER PRIMARY KEY,\n        transaction_id INTEGER,\n        label TEXT,\n        reason TEXT,\n        FOREIGN KEY(transaction_id) REFERENCES transactions(transaction_id)\n    )",
+    "tables": [
+      "users",
+      "accounts",
+      "merchants",
+      "transactions",
+      "portfolios",
+      "holdings",
+      "market_prices",
+      "budgets",
+      "audit_logs",
+      "fraud_labels"
+    ],
+    "tables_info": {
+      "users": [
+        {
+          "cid": 0,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "accounts": [
+        {
+          "cid": 0,
+          "name": "account_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "account_type",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "currency",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "balance",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "merchants": [
+        {
+          "cid": 0,
+          "name": "merchant_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "country",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "transactions": [
+        {
+          "cid": 0,
+          "name": "transaction_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "account_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "merchant_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "date",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "amount",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "description",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 8,
+          "name": "is_flagged",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": false
+        }
+      ],
+      "portfolios": [
+        {
+          "cid": 0,
+          "name": "portfolio_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "holdings": [
+        {
+          "cid": 0,
+          "name": "holding_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "portfolio_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "asset_symbol",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "quantity",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "avg_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "sector",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "market_prices": [
+        {
+          "cid": 0,
+          "name": "mp_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "asset_symbol",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "price_date",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "close_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "budgets": [
+        {
+          "cid": 0,
+          "name": "budget_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "period_start",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "period_end",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "amount",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "audit_logs": [
+        {
+          "cid": 0,
+          "name": "log_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "query_text",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "timestamp",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "fraud_labels": [
+        {
+          "cid": 0,
+          "name": "fraud_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "transaction_id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "label",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ]
+    }
+  },
+  "validation_result": null,
+  "sql_result": null,
+  "fraud_result": "{'count': 8, 'items': [{'transaction_id': 149, 'user_id': 36, 'account_id': 129, 'merchant_id': 75, 'date': Timestamp('2023-08-28 00:00:00'), 'amount': 1375.01, 'category': 'Misc', 'description': 'Save best defense there thousand admit.', 'is_flagged': 0, 'abs_amount': 1375.01, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'critical'}, {'transaction_id': 63, 'user_id': 52, 'account_id': 36, 'merchant_id': 61, 'date': Timestamp('2025-03-20 00:00:00'), 'amount': 44.29, 'category': 'Healthcare', 'description': 'Yeah increase artist hair until model.', 'is_flagged': 0, 'abs_amount': 44.29, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'medium'}, {'transaction_id': 205, 'user_id': 52, 'account_id': 123, 'merchant_id': 81, 'date': Timestamp('2023-07-01 00:00:00'), 'amount': 1453.24, 'category': 'Entertainment', 'description': 'Sit world light station price.', 'is_flagged': 0, 'abs_amount': 1453.24, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'critical'}, {'transaction_id': 60, 'user_id': 114, 'account_id': 23, 'merchant_id': 175, 'date': Timestamp('2025-05-15 00:00:00'), 'amount': -7674.88, 'category': 'Salary', 'description': 'Number today stage movie section.', 'is_flagged': 0, 'abs_amount': 7674.88, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'critical'}, {'transaction_id': 195, 'user_id': 114, 'account_id': 93, 'merchant_id': 195, 'date': Timestamp('2023-10-04 00:00:00'), 'amount': 203.1, 'category': 'Travel', 'description': 'Security trouble seem attention dinner cover occur coach.', 'is_flagged': 0, 'abs_amount': 203.1, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'medium'}, {'transaction_id': 113, 'user_id': 175, 'account_id': 198, 'merchant_id': 36, 'date': Timestamp('2023-01-06 00:00:00'), 'amount': 1466.98, 'category': 'Supplies', 'description': 'Method open mean community glass vote policy.', 'is_flagged': 0, 'abs_amount': 1466.98, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'critical'}, {'transaction_id': 17, 'user_id': 190, 'account_id': 135, 'merchant_id': 10, 'date': Timestamp('2024-11-08 00:00:00'), 'amount': -9134.75, 'category': 'Salary', 'description': 'Your tell local store together general forward.', 'is_flagged': 0, 'abs_amount': 9134.75, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'critical'}, {'transaction_id': 194, 'user_id': 190, 'account_id': 100, 'merchant_id': 82, 'date': Timestamp('2024-01-05 00:00:00'), 'amount': 141.82, 'category': 'Travel', 'description': 'Field become economy guy.', 'is_flagged': 0, 'abs_amount': 141.82, 'reason': 'IQR outlier (>1.2×IQR)', 'severity': 'medium'}], 'summary': {'total_flagged_transactions': 8, 'time_window_days': 9999, 'severity_distribution': {'critical': 5, 'medium': 3}, 'top_reasons': {'IQR outlier (>1.2×IQR)': 8}, 'top_flagged_users': [{'user_id': 52, 'flagged_count': 2}, {'user_id': 114, 'flagged_count': 2}, {'user_id': 190, 'flagged_count': 2}, {'user_id': 36, 'flagged_count': 1}, {'user_id': 175, 'flagged_count': 1}], 'top_categories': [{'category': 'Salary', 'count': 2}, {'category': 'Travel', 'count': 2}, {'category': 'Misc', 'count': 1}, {'category': 'Healthcare', 'count': 1}, {'category': 'Entertainment', 'count': 1}], 'human_readable_analysis': \"The fraud detection system flagged 8 suspicious transactions within the last 9999 days. Common reasons include: IQR outlier (>1.2×IQR). Severity breakdown: {'critical': 5, 'medium': 3}. Top flagged users: [52, 114, 190, 36, 175].\"}}",
+  "report_markdown": "\n# 🕵️ Fraud Detection Report\n\n**Total Flagged Transactions:** 8  \n**Severity Breakdown:** {'critical': 5, 'medium': 3}  \n**Top Reasons:** {'IQR outlier (>1.2×IQR)': 8}  \n**Top Flagged Users:** [{'user_id': 52, 'flagged_count': 2}, {'user_id': 114, 'flagged_count': 2}, {'user_id': 190, 'flagged_count': 2}, {'user_id': 36, 'flagged_count': 1}, {'user_id': 175, 'flagged_count': 1}]  \n**Top Categories:** [{'category': 'Salary', 'count': 2}, {'category': 'Travel', 'count': 2}, {'category': 'Misc', 'count': 1}, {'category': 'Healthcare', 'count': 1}, {'category': 'Entertainment', 'count': 1}]  \n\n---\n\n### 📊 Severity Distribution\n![chart](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAEsCAYAAAA1u0HIAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjcsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvTLEjVAAAAAlwSFlzAAAPYQAAD2EBqD+naQAAIdBJREFUeJzt3Ql4U2W+x/E/FCiLtOyrFQqi7IsIiDwCCoLKyCaIyEgFBsYRRGQRio4MMsq+CCIgCuhIhRFHxWUqqCAqDMMiixsiuwsUUCgt0gqc+/zfe5ObpItt2iTtm+/neQLJSXJyenLa33nXU8RxHEcAAEChVjTUGwAAAPKOQAcAwAIEOgAAFiDQAQCwAIEOAIAFCHQAACxAoAMAYAECHQAACxDoAABYgEAHAMACBDoAABYg0AEAsACBDgCABQh0AAAsQKAjbHXs2NHcbHb48GEpUqSIrFixQgoi3ba//e1vAf+cjRs3ms/S/130u2/cuLEEQ0H/HmAHAh35Tv9o6R+vzG4TJkwodHs8PT1dnnnmGWnRooVERUVJuXLlpFGjRjJs2DD55ptvpLB57733AhKitWvXdn/PRYsWNfupSZMmZj9t3bo13z4nISFB5s2bJwVRQd422K9YqDcA9nryySclNjbWa1mwSkT56a677pJ///vf0r9/fxk6dKj89ttvJsjfeecdufHGG6V+/fpSUNWqVUt+/fVXKV68uFegL1y4MCCh3rx5cxkzZoy5f+7cOfn666/ltddek6VLl8ojjzwic+bM8Xq9bluxYsVyHZpffPGFjBo1Ksfvad++vfmsEiVKSCBltW2ZfQ9AfiPQETC33367XH/99Tl67YULF8wfWy3ZFSTbtm0zwf3UU0/JxIkTvZ579tln5cyZM1IQXbx4US5fvmz2acmSJYP2uTVr1pQ//vGPXsumT58u9957r8ydO1fq1asnf/nLX9zPBXrbPI+rYO4HX1prEcrPR3goWH89ERZc7ZmrVq2Sxx9/3IRA6dKlJTk5WX7++WcZO3asqaq94oorTBW3nhjs3r0702p9bZv8vbZS9fzzz0vdunWlVKlS0rp1a/nkk09ytK0HDhww/7dr1y7DcxEREVKxYkWvZT/88IMMHjxYqlatKpGRkaZqftmyZe7nT5w4YUqkkydPzrC+ffv2mW3XEwUXPWHQ0l5MTIxZ39VXX20CUsPat3121qxZprpXf0597VdffZWh7fb+++83pXPl2RTiOI6pMu/Ro0emoRgdHS1//vOfxR+6z//xj39IhQoVzImRflZWbehaqtefV7dFf4YqVarIrbfeKjt37nS3e7/77rty5MgR97bra3/vuMrquFA7duwwNS26nVqjtHjxYr+Otey2Las29I8++khuuukmKVOmjGmi0P2vtRqedP/oe7/77jvz/enr9PsYNGiQnD9/3q/vBHaihI6AOXv2rJw6dcprWaVKldz3p0yZYkpPGuBpaWnmvobQm2++KX379jV/XDUAlyxZIh06dDDP1ahRI9fb8eKLL5ow0j/aGhYHDx6U7t27m4DRoMyOVpWqlStXmlDPrnpYt/WGG24wf3xHjBghlStXNlX1Q4YMMaGin61Brz/LP//5T5k0aZLX+1evXm1OEvRnV/rHWl+rJwm6/VdddZVs3rxZ4uPj5aeffsrQVrt8+XITvtpmrWGoP59n8Ctdz48//ijr1683Ieui26wl6xkzZpiTKn2vy9tvv22237fknRt6ctarVy/zXej3qCc6mXnggQdkzZo1Zv81bNhQTp8+LZ9++qkJueuuu04ee+wxc1x9//33psTvWrenzI6rrPzyyy9yxx13yN13322aVPR70RoEfY+emOVGTrbN0wcffGBOVuvUqWNCW6vkFyxYYI4zPYFxnQy46Dbq78TUqVPN8y+88II54dETPMBwgHy2fPlyLYJlelMbNmww9+vUqeOcP3/e670XLlxwLl265LXs0KFDTmRkpPPkk09m+Ax9zpNr3fq/Sk9Pd6pUqeI0b97cSUtLc7/u+eefN6/r0KFDtj/L5cuXzWv0tVWrVnX69+/vLFy40Dly5EiG1w4ZMsSpXr26c+rUKa/l99xzjxMdHe3+WZcsWWLWt3fvXq/XNWzY0Lnlllvcj6dMmeKUKVPG+fbbb71eN2HCBCciIsI5evSoe//o+qKiopykpKQM+06f0/3lMnz4cPd34Wnfvn1m+aJFi7yWd+/e3aldu7bZF9mpVauW061btyyfnzt3rln/W2+95V6mjydNmuR+rPtJty87+hn6Wb6yO658jwvl+l5nz57tXqbHiB4reszosZObYy27bcvse3B9zunTp93Ldu/e7RQtWtQZOHCge5nuH33v4MGDvdbZq1cvp2LFitnuK4QXqtwRMFq1qyVBz5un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)\n---\n\n### 🧠 Natural-Language Summary\nThe fraud detection system flagged 8 suspicious transactions within the last 9999 days. Common reasons include: IQR outlier (>1.2×IQR). Severity breakdown: {'critical': 5, 'medium': 3}. Top flagged users: [52, 114, 190, 36, 175].\n    ",
+  "analyst_output": "content='' additional_kwargs={'function_call': {'name': 'combined_fraud_detector', 'arguments': '{\"min_amount\": 10000, \"days_window\": 30}'}} response_metadata={'prompt_feedback': {'block_reason': 0, 'safety_ratings': []}, 'finish_reason': 'STOP', 'model_name': 'gemini-2.5-flash', 'safety_ratings': [], 'grounding_metadata': {}, 'model_provider': 'google_genai'} id='lc_run--79623a7f-1053-423d-b787-8139cc5ea90d-0' tool_calls=[{'name': 'combined_fraud_detector', 'args': {'min_amount': 10000, 'days_window': 30}, 'id': '4e8ca3fb-e3a0-474d-8dec-77e63e71c66b', 'type': 'tool_call'}] usage_metadata={'input_tokens': 438, 'output_tokens': 203, 'total_tokens': 641, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 172}}",
+  "investigator_output": "content='As a Fraud Investigator, here are the key findings and recommended next steps based on the provided fraud detector output:\\n\\n---\\n\\n### Fraud Investigator Report\\n\\n**Date:** October 26, 2023 (assuming current date)\\n\\n**Fraud Detector Output Analysis:**\\n\\n**Key Findings:**\\n\\n1.  **Total Flagged Transactions:** 8 suspicious transactions were identified.\\n2.  **Time Window:** The analysis covers a very broad period of 9999 days, suggesting a potentially historical or all-time analysis rather than recent activity.\\n3.  **Severity Distribution:**\\n    *   **Critical:** 5 transactions (62.5%)\\n    *   **Medium:** 3 transactions (37.5%)\\n    *   *Observation:* A majority of the flagged transactions are classified as critical, indicating a high potential for actual fraud or significant financial impact.\\n4.  **Primary Flagging Reason:** All 8 flagged transactions were identified as \"IQR outlier (>1.2×IQR)\". This means their values (likely monetary amounts, but could be frequency or other metrics) significantly deviate from the typical range for similar transactions, falling outside 1.2 times the Interquartile Range.\\n5.  **Top Flagged Users:**\\n    *   **Users with Multiple Flags:** Users 52, 114, and 190 each have 2 flagged transactions.\\n    *   **Users with Single Flags:** Users 36 and 175 each have 1 flagged transaction.\\n    *   *Observation:* The recurrence of flags for users 52, 114, and 190 is a significant concern and warrants immediate attention.\\n6.  **Top Flagged Categories:**\\n    *   \\'Salary\\' and \\'Travel\\' categories each have 2 flagged transactions.\\n    *   \\'Misc\\', \\'Healthcare\\', and \\'Entertainment\\' each have 1 flagged transaction.\\n    *   *Observation:* Flags in \\'Salary\\' are particularly unusual as these are typically regular, predictable transactions. \\'Travel\\' can be volatile, but outliers still need investigation.\\n7.  **SQL Augmentation:** No SQL results were provided to augment these findings.\\n\\n**Recommended Next Steps:**\\n\\n1.  **Prioritize Critical Cases:** Immediately initiate a deeper investigation into the 5 transactions flagged as \\'critical\\' severity.\\n2.  **Detailed Transaction Review (IQR Outliers):**\\n    *   For each of the 8 flagged transactions, pull the full transaction details (amount, date, merchant, location, IP address, device, etc.).\\n    *   Analyze *why* each transaction was an IQR outlier. Is it an unusually high amount for that user/category? An unusual frequency? An unusual merchant or payment method?\\n3.  **User-Specific Investigation:**\\n    *   **Users 52, 114, 190 (Multiple Flags):**\\n        *   Review their complete transaction history, focusing on recent activity and any changes in spending patterns or behavior.\\n        *   Are the multiple flagged transactions related (e.g., same merchant, same time frame)?\\n        *   Check for any previous fraud alerts or suspicious activity on their accounts.\\n        *   Consider placing temporary holds or enhanced monitoring on these accounts pending investigation.\\n    *   **Users 36, 175 (Single Flag):**\\n        *   Review the specific flagged transaction and its immediate context.\\n        *   Assess if it\\'s a one-off anomaly or potentially an early indicator of compromise.\\n4.  **Category-Specific Deep Dive:**\\n    *   **\\'Salary\\' Category:** Investigate the 2 flagged \\'Salary\\' transactions carefully. Payments in this category are usually routine. An IQR outlier here could indicate:\\n        *   An unusually large or small payment (e.g., bonus, severance, or an incorrect direct deposit).\\n        *   A payment from an unfamiliar source or to an unusual recipient.\\n        *   Potential payroll fraud or account takeover.\\n    *   **\\'Travel\\' Category:** Investigate the 2 flagged \\'Travel\\' transactions. While travel expenses can vary, look for:\\n        *   Excessively high amounts for a single transaction (e.g., luxury travel, multiple bookings).\\n        *   Transactions to unusual travel agencies or destinations for the user.\\n        *   Rapid succession of travel bookings.\\n5.  **Contact Users (if warranted):** Depending on the initial review, consider reaching out to the users (starting with those with critical flags and multiple flags) to verify the legitimacy of the transactions. Be prepared with specific transaction details.\\n6.  **System Feedback & Refinement:**\\n    *   Evaluate the effectiveness of the \"IQR outlier (>1.2×IQR)\" rule. Is it generating too many false positives, or is it accurately pinpointing suspicious activity?\\n    *   Consider if the IQR threshold needs adjustment for specific categories or user segments to optimize detection.\\n    *   Investigate if a 9999-day window is appropriate or if the analysis should focus on a more recent, relevant timeframe.\\n7.  **Escalation:** If initial investigations confirm fraudulent activity or uncover significant risk, escalate findings to management and relevant security teams for appropriate action (e.g., account blocking, law enforcement involvement).\\n\\n---' additional_kwargs={} response_metadata={'prompt_feedback': {'block_reason': 0, 'safety_ratings': []}, 'finish_reason': 'STOP', 'model_name': 'gemini-2.5-flash', 'safety_ratings': [], 'grounding_metadata': {}, 'model_provider': 'google_genai'} id='lc_run--cc5c4271-82e9-486d-84cc-71af6c621188-0' usage_metadata={'input_tokens': 348, 'output_tokens': 1560, 'total_tokens': 1908, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 436}}"
+}
